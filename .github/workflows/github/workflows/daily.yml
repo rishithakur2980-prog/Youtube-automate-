@@ -1,0 +1,30 @@
+name: Daily YouTube Content Generator
+
+on:
+  schedule:
+    - cron: '0 2 * * *'  # Runs daily at 2 AM UTC (7:30 AM IST)
+  workflow_dispatch:  # Allows manual run
+
+jobs:
+  generate-content:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v3
+      
+    - name: Set up Python
+      uses: actions/setup-python@v4
+      with:
+        python-version: '3.9'
+        
+    - name: Generate daily content
+      run: python meme_bot.py
+      
+    - name: Commit and push new content
+      run: |
+        git config --local user.email "github-actions[bot]@users.noreply.github.com"
+        git config --local user.name "github-actions[bot]"
+        git add daily_content.txt
+        git diff --staged --quiet || git commit -m "Auto: Update daily content for $(date +'%Y-%m-%d')"
+        git push
