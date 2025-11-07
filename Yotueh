@@ -1,0 +1,62 @@
+from datetime import datetime
+import random
+
+def generate_daily_content():
+    relatable_lines = [
+        "When you're counting days until you see them again ✈️",
+        "Time zones be like: I'm awake, you're asleep 😔", 
+        "3 AM thoughts hit different 🌙",
+        "My brain at 2 AM: Let's overthink everything",
+        "Waiting for their text like...",
+        "That moment when you just miss them 💔",
+        "Adulting is hard 😫",
+        "My bank account vs. My dreams 💸",
+        "Sleep schedule: nonexistent 🥱",
+        "Some feelings you can't explain",
+        "Smiling but hurting inside 😊💔",
+        "Missing the old times 🕰️"
+    ]
+    
+    emotional_songs = [
+        "Thinking Out Loud - Ed Sheeran",
+        "All of Me - John Legend", 
+        "Let Her Go - Passenger",
+        "Photograph - Ed Sheeran",
+        "Say You Won't Let Go - James Arthur",
+        "Perfect - Ed Sheeran",
+        "Someone You Loved - Lewis Capaldi",
+        "When I Was Your Man - Bruno Mars"
+    ]
+    
+    print("🎬 Generating 3 YouTube Meme Videos for Today...")
+    
+    content = f"📅 DAILY YOUTUBE CONTENT - {datetime.now().strftime('%Y-%m-%d %H:%M')}\n"
+    content += "=" * 60 + "\n\n"
+    
+    for i in range(3):
+        meme_text = random.choice(relatable_lines)
+        song = random.choice(emotional_songs)
+        
+        title_options = [
+            f"This hits different... 😢 {meme_text}",
+            f"Can you relate? 💔 {meme_text}",
+            f"Wait till the end... {meme_text}",
+            f"POV: {meme_text}"
+        ]
+        
+        content += f"🎬 VIDEO {i+1}:\n"
+        content += f"Title: {random.choice(title_options)}\n"
+        content += f"Text: {meme_text}\n"
+        content += f"Song: {song}\n"
+        content += "Hashtags: #relatable #emotional #memes #sad #love #relationship #viral #trending\n"
+        content += "-" * 50 + "\n\n"
+    
+    # Save to file
+    with open('daily_content.txt', 'w', encoding='utf-8') as f:
+        f.write(content)
+    
+    print("✅ Today's content saved to daily_content.txt!")
+    return content
+
+if __name__ == "__main__":
+    generate_daily_content()
